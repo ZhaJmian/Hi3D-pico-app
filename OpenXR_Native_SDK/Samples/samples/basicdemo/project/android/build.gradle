@@ -1,0 +1,79 @@
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+apply plugin: 'com.android.application'
+
+def frameworkRootPath = "../../../../framework/"
+def frameworkCommonAssetsPath = "../../../../framework/asset/"
+
+android {
+    namespace 'com.hi3d.pico.fantasyocean.nativev069'
+    compileSdk 32
+    buildToolsVersion '34.0.0'
+    ndkVersion '26.1.10909125'
+
+    defaultConfig {
+        applicationId "com.hi3d.pico.fantasyocean.nativev069"
+        minSdk 26
+        targetSdk 32
+        versionCode 6950
+        versionName "0.6.9-native.50-recovery"
+
+        // override app plugin abiFilters for 64-bit support
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
+        externalNativeBuild {
+            cmake {
+                targets "BasicDemo"
+                cFlags "-O2"
+                cppFlags "-O2"
+            }
+        }
+    }
+
+    lintOptions {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+
+    androidResources { noCompress += ['glb','png','otf','wav','jpg'] }
+
+    // Reuse the previous build's signing identity for in-place updates.
+    // Only pass a file path; keep signing material outside source archives.
+    signingConfigs {
+        debug {
+            def existingDebugKey = System.getenv('HI3D_DEBUG_KEYSTORE')
+            if (existingDebugKey) {
+                storeFile file(existingDebugKey)
+            }
+        }
+    }
+
+    sourceSets {
+        main {
+            manifest.srcFile 'AndroidManifest.xml'
+            java.srcDirs = ['../../java']
+            assets.srcDirs = ['../../assets', frameworkCommonAssetsPath]
+            res.srcDirs = ['../../res']
+        }
+    }
+
+    buildTypes {
+        debug {
+            debuggable true
+        }
+
+        release {
+            debuggable false
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path file('../../../../CMakeLists.txt')
+            version '3.22.1'
+        }
+    }
+}
+
+dependencies {
+}

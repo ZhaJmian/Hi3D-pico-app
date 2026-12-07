@@ -1,0 +1,31 @@
+pluginManagement {
+    repositories {
+        google {
+            content {
+                includeGroupByRegex("com\\.android.*")
+                includeGroupByRegex("com\\.google.*")
+                includeGroupByRegex("androidx.*")
+            }
+        }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    versionCatalogs {
+        libs {
+            from(files('OpenXR_Native_SDK/Samples/gradle/libs.versions.toml'))
+        }
+    }
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.name = "Hi3D-pico-app"
+
+// Keep the official SecureMR sources available; this foundation builds BasicDemo only.
+include ':basicdemo'
+project(':basicdemo').projectDir = file('OpenXR_Native_SDK/Samples/samples/basicdemo/project/android')

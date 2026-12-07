@@ -1,0 +1,15 @@
+.android/
+.gradle/
+.cxx/
+.idea/
+build/
+artifacts/
+tmp/
+records/
+local.properties
+*.apk
+*.jks
+*.keystore
+*.p12
+__pycache__/
+.DS_Store
